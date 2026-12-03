@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зургийн цомог — Лаб 8 (Tailwind)</title>
+  <link href="dist/output.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+  <nav class="border-b border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
+      <a class="font-semibold" href="#">Зургийн цомог</a>
+      <a class="text-brand dark:text-brand-dark" href="#gallery">Галерей</a>
+      <a class="text-slate-600 dark:text-slate-300" href="#feedback">Санал хүсэлт</a>
+      <button id="theme" type="button" class="ml-auto rounded-md border border-slate-400 px-3 py-1 text-sm hover:bg-slate-100 dark:hover:bg-slate-700">Харанхуй горим</button>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-6xl px-4 py-6">
+    <h2 id="gallery" class="mb-4 text-2xl font-semibold">Галерей</h2>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      <!-- card -->
+      <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <img src="../../img/photo1.jpg" class="aspect-4/3 w-full object-cover" alt="Уулын цуваа ба нарны туяа" width="800" height="600" loading="lazy">
+        <div class="p-4"><h3 class="text-lg font-semibold">Хөвсгөл</h3><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Хөвсгөл нуурын эрэг, өглөөний цаг.</p></div>
+      </div>
+      <!-- /card -->
+      <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <img src="../../img/photo2.jpg" class="aspect-4/3 w-full object-cover" alt="Үдшийн дөлгөөн уулс" width="800" height="600" loading="lazy">
+        <div class="p-4"><h3 class="text-lg font-semibold">Хустай</h3><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Хустайн нурууны үдэш.</p></div>
+      </div>
+      <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <img src="../../img/photo3.jpg" class="aspect-4/3 w-full object-cover" alt="Алтан өнгийн говийн толгод" width="800" height="600" loading="lazy">
+        <div class="p-4"><h3 class="text-lg font-semibold">Говь</h3><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Говийн шаргал толгод.</p></div>
+      </div>
+      <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <img src="../../img/photo4.jpg" class="aspect-4/3 w-full object-cover" alt="Ногоон хөндий ба уулс" width="800" height="600" loading="lazy">
+        <div class="p-4"><h3 class="text-lg font-semibold">Орхон</h3><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Орхон хөндийн зуны тал.</p></div>
+      </div>
+      <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <img src="../../img/photo5.jpg" class="aspect-4/3 w-full object-cover" alt="Цэнхэр манан дахь уулсын хэлбэр" width="800" height="600" loading="lazy">
+        <div class="p-4"><h3 class="text-lg font-semibold">Алтай</h3><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Алтай Таван Богдын уулс.</p></div>
+      </div>
+      <div class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <img src="../../img/photo6.jpg" class="aspect-4/3 w-full object-cover" alt="Тэнгэр ба уулсын тусгал" width="800" height="600" loading="lazy">
+        <div class="p-4"><h3 class="text-lg font-semibold">Тэрэлж</h3><p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Горхи-Тэрэлжийн мэлхий хад.</p></div>
+      </div>
+    </div>
+
+    <h2 id="feedback" class="mb-4 mt-12 text-2xl font-semibold">Санал хүсэлт</h2>
+    <form id="form" class="max-w-xl space-y-4">
+      <div>
+        <label for="name" class="mb-1 block text-sm font-medium">Нэр</label>
+        <input id="name" class="peer w-full rounded-lg border border-slate-300 bg-white px-3 py-2 user-invalid:border-red-500 dark:border-slate-600 dark:bg-slate-800" required minlength="2" maxlength="50">
+        <p class="mt-1 hidden text-sm text-red-600 peer-user-invalid:block">Нэр 2–50 тэмдэгт байх ёстой.</p>
+      </div>
+      <div>
+        <label for="email" class="mb-1 block text-sm font-medium">И-мэйл</label>
+        <input id="email" type="email" class="peer w-full rounded-lg border border-slate-300 bg-white px-3 py-2 user-invalid:border-red-500 dark:border-slate-600 dark:bg-slate-800" required>
+        <p class="mt-1 hidden text-sm text-red-600 peer-user-invalid:block">Зөв и-мэйл хаяг оруулна уу.</p>
+      </div>
+      <div>
+        <label for="msg" class="mb-1 block text-sm font-medium">Санал</label>
+        <textarea id="msg" rows="3" class="peer w-full rounded-lg border border-slate-300 bg-white px-3 py-2 user-invalid:border-red-500 dark:border-slate-600 dark:bg-slate-800" required minlength="10" maxlength="500"></textarea>
+        <p class="mt-1 hidden text-sm text-red-600 peer-user-invalid:block">Санал 10–500 тэмдэгт байх ёстой.</p>
+      </div>
+      <button type="submit" class="rounded-lg bg-brand px-4 py-2 font-medium text-white hover:opacity-90 dark:bg-brand-dark dark:text-slate-900">Илгээх</button>
+      <p id="ok" class="hidden rounded-lg bg-green-100 p-3 text-green-800" role="status">Баярлалаа, санал хүлээн авлаа!</p>
+    </form>
+  </main>
+
+  <script>
+    // Dark mode: <html> дээр .dark класс солино (@custom-variant dark-тай таарна)
+    const root = document.documentElement;
+    try { root.classList.toggle('dark', localStorage.getItem('theme') === 'dark'); } catch (e) {}
+    document.getElementById('theme').addEventListener('click', () => {
+      const dark = root.classList.toggle('dark');
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+    // Browser-ийн өөрийн validation (required, minlength, type=email) амжилттай бол л submit ажиллана
+    document.getElementById('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('ok').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

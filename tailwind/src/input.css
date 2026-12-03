@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+/* Dark mode: <html class="dark"> үед dark: variant идэвхжинэ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Брэндийн өнгө: --color-brand -> bg-brand, text-brand, border-brand ... класс автоматаар үүснэ */
+@theme {
+  --color-brand: #0b6e6e;
+  --color-brand-dark: #5fd0c0;
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="mn" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Зургийн цомог — Лаб 8 (Bootstrap)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* .btn-brand: Bootstrap-ийн --bs-btn-* CSS variable-уудыг өөрийн --brand-ээр дарна */
+    :root { --brand: #0b6e6e; --brand-ink: #fff; }
+    [data-bs-theme="dark"] { --brand: #5fd0c0; --brand-ink: #0e1a1f; }
+    .btn-brand {
+      --bs-btn-color: var(--brand-ink); --bs-btn-bg: var(--brand); --bs-btn-border-color: var(--brand);
+      --bs-btn-hover-color: var(--brand-ink); --bs-btn-hover-bg: var(--brand); --bs-btn-hover-border-color: var(--brand);
+      --bs-btn-active-color: var(--brand-ink); --bs-btn-active-bg: var(--brand); --bs-btn-active-border-color: var(--brand);
+    }
+    .btn-brand:hover { filter: brightness(.92); }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-md bg-body-tertiary border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="#">Зургийн цомог</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Цэс нээх"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link active" href="#gallery">Галерей</a></li>
+          <li class="nav-item"><a class="nav-link" href="#feedback">Санал хүсэлт</a></li>
+        </ul>
+        <button id="theme" class="btn btn-outline-secondary btn-sm" type="button">Харанхуй горим</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <h2 id="gallery" class="mb-3">Галерей</h2>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <!-- card -->
+      <div class="col"><div class="card h-100 shadow-sm">
+        <img src="../../img/photo1.jpg" class="card-img-top" alt="Уулын цуваа ба нарны туяа" width="800" height="600" loading="lazy">
+        <div class="card-body"><h3 class="card-title h5">Хөвсгөл</h3><p class="card-text">Хөвсгөл нуурын эрэг, өглөөний цаг.</p></div>
+      </div></div>
+      <!-- /card -->
+      <div class="col"><div class="card h-100 shadow-sm">
+        <img src="../../img/photo2.jpg" class="card-img-top" alt="Үдшийн дөлгөөн уулс" width="800" height="600" loading="lazy">
+        <div class="card-body"><h3 class="card-title h5">Хустай</h3><p class="card-text">Хустайн нурууны үдэш.</p></div>
+      </div></div>
+      <div class="col"><div class="card h-100 shadow-sm">
+        <img src="../../img/photo3.jpg" class="card-img-top" alt="Алтан өнгийн говийн толгод" width="800" height="600" loading="lazy">
+        <div class="card-body"><h3 class="card-title h5">Говь</h3><p class="card-text">Говийн шаргал толгод.</p></div>
+      </div></div>
+      <div class="col"><div class="card h-100 shadow-sm">
+        <img src="../../img/photo4.jpg" class="card-img-top" alt="Ногоон хөндий ба уулс" width="800" height="600" loading="lazy">
+        <div class="card-body"><h3 class="card-title h5">Орхон</h3><p class="card-text">Орхон хөндийн зуны тал.</p></div>
+      </div></div>
+      <div class="col"><div class="card h-100 shadow-sm">
+        <img src="../../img/photo5.jpg" class="card-img-top" alt="Цэнхэр манан дахь уулсын хэлбэр" width="800" height="600" loading="lazy">
+        <div class="card-body"><h3 class="card-title h5">Алтай</h3><p class="card-text">Алтай Таван Богдын уулс.</p></div>
+      </div></div>
+      <div class="col"><div class="card h-100 shadow-sm">
+        <img src="../../img/photo6.jpg" class="card-img-top" alt="Тэнгэр ба уулсын тусгал" width="800" height="600" loading="lazy">
+        <div class="card-body"><h3 class="card-title h5">Тэрэлж</h3><p class="card-text">Горхи-Тэрэлжийн мэлхий хад.</p></div>
+      </div></div>
+    </div>
+
+    <h2 id="feedback" class="mt-5 mb-3">Санал хүсэлт</h2>
+    <form class="needs-validation col-md-6" novalidate>
+      <div class="mb-3">
+        <label for="name" class="form-label">Нэр</label>
+        <input id="name" class="form-control" required minlength="2" maxlength="50">
+        <div class="invalid-feedback">Нэр 2–50 тэмдэгт байх ёстой.</div>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">И-мэйл</label>
+        <input id="email" type="email" class="form-control" required>
+        <div class="invalid-feedback">Зөв и-мэйл хаяг оруулна уу.</div>
+      </div>
+      <div class="mb-3">
+        <label for="msg" class="form-label">Санал</label>
+        <textarea id="msg" class="form-control" rows="3" required minlength="10" maxlength="500"></textarea>
+        <div class="invalid-feedback">Санал 10–500 тэмдэгт байх ёстой.</div>
+      </div>
+      <button class="btn btn-brand" type="submit">Илгээх</button>
+      <div id="ok" class="alert alert-success mt-3 d-none" role="status">Баярлалаа, санал хүлээн авлаа!</div>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Dark mode: data-bs-theme атрибутыг <html> дээр солино
+    const root = document.documentElement;
+    try { root.dataset.bsTheme = localStorage.getItem('theme') || 'light'; } catch (e) {}
+    document.getElementById('theme').addEventListener('click', () => {
+      const t = root.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+      root.dataset.bsTheme = t;
+      try { localStorage.setItem('theme', t); } catch (e) {}
+    });
+    // Form validation: Bootstrap-ийн .was-validated + checkValidity()
+    const form = document.querySelector('.needs-validation');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.classList.add('was-validated');
+      if (form.checkValidity()) document.getElementById('ok').classList.remove('d-none');
+    });
+  </script>
+</body>
+</html>
